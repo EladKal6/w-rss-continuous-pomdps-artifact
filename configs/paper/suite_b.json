@@ -1,0 +1,252 @@
+{
+  "schema": "robust-pomdp-study/2",
+  "name": "suite-B",
+  "description": "Suite B: as suite_a.json, but the episode belief is updated with the true model (planning stays nominal). Compared with the Oracle SS of Suite A, on the same seeds.",
+  "output": "../../results/suite-B",
+  "seed": {
+    "value": 20261106,
+    "group": "arxiv-v2",
+    "world_name": "{env}_{group}_{value}"
+  },
+  "policy_name": "MatchedSS",
+  "run": {
+    "episodes": 1000,
+    "jobs": 20
+  },
+  "budget": {
+    "depth": 2,
+    "branching": 10,
+    "particles": 128
+  },
+  "w_rss": {
+    "ground_cost": "tv_match",
+    "tree_backend": "arena"
+  },
+  "reward_shift": true,
+  "setups": [
+    {
+      "label": "Nominal SS",
+      "planner": "ss",
+      "planning": "nominal",
+      "inference": "true"
+    },
+    {
+      "label": "W-RSS",
+      "planner": "w_rss",
+      "planning": "nominal",
+      "inference": "true"
+    }
+  ],
+  "environments": [
+    {
+      "env": "safety_ant",
+      "steps": 40,
+      "params": {
+        "damping": 0.3
+      },
+      "levels": [
+        {
+          "velocity_noise_scale": 0.98
+        },
+        {
+          "velocity_noise_scale": 0.85
+        },
+        {
+          "velocity_noise_scale": 0.6
+        },
+        {
+          "velocity_noise_scale": 0.4
+        }
+      ]
+    },
+    {
+      "env": "laser_tag",
+      "steps": 35,
+      "params": {
+        "environment_kwargs": {
+          "floor_shape": [
+            5,
+            9
+          ],
+          "walls": [],
+          "dangerous_areas": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "dangerous_area_radius": 0.0,
+          "dangerous_area_penalty": 0.0,
+          "hazard_occupancy_penalty": 70.0,
+          "tracking_reward": 15.0,
+          "tag_reward": 60.0,
+          "initial_state": [
+            2,
+            0,
+            2,
+            8,
+            0
+          ],
+          "evading": true
+        },
+        "true_model": {
+          "transition_error_prob": 0.3,
+          "measurement_noise": 1.25
+        }
+      },
+      "levels": [
+        {
+          "nominal_model": {
+            "transition_error_prob": 0.29,
+            "measurement_noise": 1.2375
+          }
+        },
+        {
+          "nominal_model": {
+            "transition_error_prob": 0.22,
+            "measurement_noise": 1.2
+          }
+        },
+        {
+          "nominal_model": {
+            "transition_error_prob": 0.12,
+            "measurement_noise": 1.125
+          }
+        },
+        {
+          "nominal_model": {
+            "transition_error_prob": 0.04,
+            "measurement_noise": 1.04
+          }
+        }
+      ]
+    },
+    {
+      "env": "sub_hunt",
+      "steps": 20,
+      "params": {
+        "environment_kwargs": {
+          "size": 20,
+          "own_speed": 3,
+          "hazards": [
+            [
+              7,
+              7
+            ],
+            [
+              4,
+              10
+            ]
+          ],
+          "initial_states": [
+            [
+              7,
+              10,
+              10,
+              7,
+              0,
+              0,
+              0
+            ]
+          ],
+          "hazard_penalty": 600.0,
+          "capture_reward": 100.0,
+          "escape_penalty": 10.0,
+          "step_cost": 1.0,
+          "engage_cost": 1.0,
+          "ping_cost": 0.5,
+          "tracking_reward": 3.0,
+          "kill_radius": 3.3
+        },
+        "true_model": {
+          "movement_error": 0.3,
+          "forward_probability": 0.5,
+          "aware_kill_probability": 0.6,
+          "observation_scale": 1.0
+        }
+      },
+      "levels": [
+        {
+          "nominal_model": {
+            "movement_error": 0.29,
+            "forward_probability": 0.5,
+            "aware_kill_probability": 0.6,
+            "observation_scale": 0.995
+          }
+        },
+        {
+          "nominal_model": {
+            "movement_error": 0.15,
+            "forward_probability": 0.5,
+            "aware_kill_probability": 0.6,
+            "observation_scale": 0.98
+          }
+        },
+        {
+          "nominal_model": {
+            "movement_error": 0.04,
+            "forward_probability": 0.5,
+            "aware_kill_probability": 0.6,
+            "observation_scale": 0.92
+          }
+        },
+        {
+          "nominal_model": {
+            "movement_error": 0.02,
+            "forward_probability": 0.5,
+            "aware_kill_probability": 0.6,
+            "observation_scale": 0.86
+          }
+        }
+      ]
+    },
+    {
+      "env": "frozen_lake",
+      "steps": 60,
+      "params": {},
+      "levels": [
+        {
+          "delta_t": 0.02,
+          "delta_q": 0.01
+        },
+        {
+          "delta_t": 0.09,
+          "delta_q": 0.045
+        },
+        {
+          "delta_t": 0.22,
+          "delta_q": 0.11
+        },
+        {
+          "delta_t": 0.36,
+          "delta_q": 0.18
+        }
+      ]
+    }
+  ],
+  "expected_total_setups": 32,
+  "allowed_policy_classes": [
+    "WorkingSparseSamplingDiscreteActionsPlanner",
+    "WRSSPlanner"
+  ]
+}

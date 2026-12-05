@@ -1,0 +1,66 @@
+{
+  "schema": "robust-pomdp-study/2",
+  "name": "cliff-walking-suite-B",
+  "description": "Suite B for CliffWalking: as cliff_walking_suite_a.json, but the episode belief is updated with the true model.",
+  "output": "../../results/cliff-walking-suite-B",
+  "seed": {
+    "value": 20261116,
+    "group": "round4",
+    "world_name": "{env}_{group}_{value}"
+  },
+  "policy_name": "MatchedSS",
+  "run": {
+    "episodes": 1000,
+    "jobs": 20
+  },
+  "budget": {
+    "depth": 2,
+    "branching": 10,
+    "particles": 128
+  },
+  "w_rss": {
+    "ground_cost": "tv_match",
+    "tree_backend": "arena"
+  },
+  "reward_shift": true,
+  "setups": [
+    {
+      "label": "Nominal SS",
+      "planner": "ss",
+      "planning": "nominal",
+      "inference": "true"
+    },
+    {
+      "label": "W-RSS",
+      "planner": "w_rss",
+      "planning": "nominal",
+      "inference": "true"
+    }
+  ],
+  "environments": [
+    {
+      "env": "cliff_walking",
+      "steps": 60,
+      "params": {},
+      "levels": [
+        {
+          "delta_t": 0.02
+        },
+        {
+          "delta_t": 0.09
+        },
+        {
+          "delta_t": 0.22
+        },
+        {
+          "delta_t": 0.36
+        }
+      ]
+    }
+  ],
+  "expected_total_setups": 8,
+  "allowed_policy_classes": [
+    "WorkingSparseSamplingDiscreteActionsPlanner",
+    "WRSSPlanner"
+  ]
+}

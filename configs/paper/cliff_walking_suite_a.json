@@ -1,0 +1,73 @@
+{
+  "schema": "robust-pomdp-study/2",
+  "name": "cliff-walking-suite-A",
+  "description": "Suite A for CliffWalking: Gymnasium's slippery cliff walk (intended move 1/3) observed through the FrozenLake cell sensor, with FrozenLake's distance cost; nominal intended-move probability 1/3 + 0.02/0.09/0.22/0.36. H = 3 (code depth 2), K = 10, C = 128, 1000 episodes per planner and level; rewards shifted by -r_min.",
+  "output": "../../results/cliff-walking-suite-A",
+  "seed": {
+    "value": 20261116,
+    "group": "round4",
+    "world_name": "{env}_{group}_{value}"
+  },
+  "policy_name": "MatchedSS",
+  "run": {
+    "episodes": 1000,
+    "jobs": 20
+  },
+  "budget": {
+    "depth": 2,
+    "branching": 10,
+    "particles": 128
+  },
+  "w_rss": {
+    "ground_cost": "tv_match",
+    "tree_backend": "arena"
+  },
+  "reward_shift": true,
+  "setups": [
+    {
+      "label": "Oracle SS",
+      "planner": "ss",
+      "planning": "true",
+      "inference": "true",
+      "once": true
+    },
+    {
+      "label": "Nominal SS",
+      "planner": "ss",
+      "planning": "nominal",
+      "inference": "nominal"
+    },
+    {
+      "label": "W-RSS",
+      "planner": "w_rss",
+      "planning": "nominal",
+      "inference": "nominal"
+    }
+  ],
+  "environments": [
+    {
+      "env": "cliff_walking",
+      "steps": 60,
+      "params": {},
+      "levels": [
+        {
+          "delta_t": 0.02
+        },
+        {
+          "delta_t": 0.09
+        },
+        {
+          "delta_t": 0.22
+        },
+        {
+          "delta_t": 0.36
+        }
+      ]
+    }
+  ],
+  "expected_total_setups": 9,
+  "allowed_policy_classes": [
+    "WorkingSparseSamplingDiscreteActionsPlanner",
+    "WRSSPlanner"
+  ]
+}
