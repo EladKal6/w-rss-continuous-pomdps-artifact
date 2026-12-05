@@ -1,6 +1,7 @@
 # W-RSS: online robust planning for POMDPs with particle beliefs
 
 Code and experiments for the paper *Online Planning for Continuous Robust POMDPs with Formal Guarantees*.
+Paper: [Online Planning for Continuous Robust POMDPs with Formal Guarantees](https://arxiv.org/abs/2612.05173).
 
 W-RSS (Wasserstein Robust Sparse Sampling) plans online over weighted particle beliefs. It builds a
 sparse-sampling tree with the nominal model and, at every action node, replaces the average over the K
